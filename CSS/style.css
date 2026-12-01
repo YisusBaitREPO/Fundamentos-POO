@@ -1,0 +1,64 @@
+body {
+  font-family: Arial, sans-serif;
+  max-width: 850px;
+  margin: 24px auto;
+  padding: 0 16px;
+  background: #f5f7fa;
+  color: #222;
+}
+
+header {
+  background: #1d3557;
+  color: #fff;
+  padding: 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+form, .filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+input, select, button {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+button {
+  cursor: pointer;
+  background: #1d3557;
+  color: #fff;
+  border: none;
+}
+
+.btn-editar {
+  background: #d97706;
+  margin-right: 4px;
+}
+
+.btn-borrar {
+  background: #dc2626;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background: #e9eef5;
+}
+
+.error { color: #dc2626; font-weight: bold; }
+.ok { color: #15803d; font-weight: bold; }

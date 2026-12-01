@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Gastos Personales</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Control de Gastos Personales</h1>
+    <p id="saldo-texto">Saldo actual: S/ 0.00</p>
+  </header>
+
+  <main>
+    <form id="form-mov">
+      <select id="tipo">
+        <option value="gasto">Gasto</option>
+        <option value="ingreso">Ingreso</option>
+      </select>
+
+      <select id="categoria">
+        <option value="Comida">Comida</option>
+        <option value="Pasajes">Pasajes</option>
+        <option value="Servicios">Servicios</option>
+        <option value="Sueldo">Sueldo</option>
+        <option value="Otros">Otros</option>
+      </select>
+
+      <input type="number" id="monto" step="0.01" placeholder="Monto" required />
+      <input type="text" id="descripcion" placeholder="Descripción" required />
+      <button type="submit">Guardar</button>
+    </form>
+
+    <p id="mensaje"></p>
+
+    <div class="filtros">
+      <select id="filtro-tipo">
+        <option value="todos">Todos los tipos</option>
+        <option value="ingreso">Ingresos</option>
+        <option value="gasto">Gastos</option>
+      </select>
+
+      <select id="filtro-cat">
+        <option value="todas">Todas las categorías</option>
+        <option value="Comida">Comida</option>
+        <option value="Pasajes">Pasajes</option>
+        <option value="Servicios">Servicios</option>
+        <option value="Sueldo">Sueldo</option>
+        <option value="Otros">Otros</option>
+      </select>
+
+      <input type="text" id="buscar-id" placeholder="Buscar código (ej. M-1)" />
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Tipo</th>
+          <th>Categoría</th>
+          <th>Descripción</th>
+          <th>Monto</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpo-tabla"></tbody>
+    </table>
+  </main>
+
+  <script type="module" src="JS/menu.js"></script>
+</body>
+</html>
