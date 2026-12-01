@@ -1,5 +1,7 @@
+//Clase padre - Movimiento
+
 export class Movimiento {
-  #monto;
+  #monto; //Atributo Privado - Encapsulamiento
 
   constructor(codigo, categoria, monto, descripcion) {
     this.codigo = codigo;
@@ -7,11 +9,11 @@ export class Movimiento {
     this.monto = monto;
     this.descripcion = descripcion;
   }
-
+// Consultar el monto
   get monto() {
     return this.#monto;
   }
-
+//modificarlo  aplicando validacion
   set monto(valor) {
     const n = Number(valor);
     if (Number.isNaN(n) || n <= 0) {

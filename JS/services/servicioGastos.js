@@ -10,7 +10,7 @@ export class GastoService {
     this.siguienteNum = 1;
     this.cargar();
   }
-
+ // registra gasto o  ingreso
   registrar(tipo, nombreCategoria, monto, descripcion) {
     if (!descripcion || !descripcion.trim()) {
       throw new Error("Escribe una descripción.");
@@ -18,15 +18,13 @@ export class GastoService {
     const cat = new Categoria(nombreCategoria);
     const codigo = `M-${this.siguienteNum++}`;
 
-    const mov =
-      tipo === "ingreso"
-        ? new Ingreso(codigo, cat, monto, descripcion.trim())
-        : new Gasto(codigo, cat, monto, descripcion.trim());
+    const mov =            //crea un objeto para la clase 
+      tipo === "ingreso" ? new Ingreso(codigo, cat, monto, descripcion.trim()) : new Gasto(codigo, cat, monto, descripcion.trim());
 
     this.movimientos.push(mov);
     this.guardar();
   }
-
+  //busca el movimiento
   buscarPorCodigo(codigo) {
     const limpio = codigo.trim().toLowerCase();
     if (!limpio) return null;
@@ -41,7 +39,7 @@ export class GastoService {
       return okTipo && okCat && okCod;
     });
   }
-
+//n modifica el monto
   editarMonto(codigo, nuevoMonto) {
     const mov = this.buscarPorCodigo(codigo);
     if (!mov) throw new Error("Movimiento no encontrado.");
@@ -53,11 +51,11 @@ export class GastoService {
     this.movimientos = this.movimientos.filter((m) => m.codigo !== codigo);
     this.guardar();
   }
-
+  //recorre todo los movimientos aumentando y sumando todo en total
   calcularSaldo() {
     return this.movimientos.reduce((total, m) => total + m.getValorSaldo(), 0);
   }
-
+  //hace los preparativos de la Tabla
   obtenerDatosTabla(lista) {
     return lista.map((m) => ({
       codigo: m.codigo,
@@ -67,7 +65,7 @@ export class GastoService {
       monto: m.monto
     }));
   }
-
+//Guarda los datos en el navegador
   guardar() {
     const planos = this.movimientos.map((m) => ({
       codigo: m.codigo,
@@ -78,7 +76,7 @@ export class GastoService {
     }));
     localStorage.setItem(KEY, JSON.stringify({ siguienteNum: this.siguienteNum, planos }));
   }
-
+// recupera lo anterior
   cargar() {
     const raw = localStorage.getItem(KEY);
     if (!raw) return;

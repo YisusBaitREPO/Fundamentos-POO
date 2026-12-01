@@ -1,5 +1,7 @@
 import { GastoService } from "./services/servicioGastos.js";
 
+
+//obtenemos los identificadores del HTML
 const service = new GastoService();
 
 const form = document.getElementById("form-mov");
@@ -16,6 +18,8 @@ function mostrarMensaje(texto, esError = false) {
   mensaje.className = esError ? "error" : "ok";
 }
 
+
+//creamos la tabla
 function render() {
   const saldo = service.calcularSaldo();
   saldoTexto.textContent = `Saldo actual: S/ ${saldo.toFixed(2)}`;
@@ -46,7 +50,7 @@ function render() {
     )
     .join("");
 }
-
+// creamos los eventos
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   try {
@@ -91,4 +95,5 @@ filtroTipo.addEventListener("change", render);
 filtroCat.addEventListener("change", render);
 buscarId.addEventListener("input", render);
 
+//LLamamos
 render();
